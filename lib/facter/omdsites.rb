@@ -29,14 +29,8 @@ require 'facter'
 
 Facter.add('omdsites') do
   setcode do
-    osfamily = Facter.value(:osfamily)
-    case osfamily
-    when %r{Debian}
-      checkcommand = '/usr/bin/dpkg -l | /bin/grep check-mk-enterprise && /usr/bin/which omd'
-    when %r{RedHat}
-      checkcommand = '/usr/bin/rpm -qa | /bin/grep check-mk-enterprise && /usr/bin/which omd'
-    end
-    unless Facter::Util::Resolution.exec(checkcommand).empty?
+    # /opt/omd/versions/default gets provided by the check-mk-enterprise|cloud|ultimate|foo package
+    if File.readable?('/opt/omd/versions/default') && File.file?('/usr/bin/omd') && File.executable?('/usr/bin/omd')
       omdstats = Facter::Util::Resolution.exec('/usr/bin/omd status -b')
       omd_hash = {}
       current_site_name = ''
