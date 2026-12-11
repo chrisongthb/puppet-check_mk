@@ -28,6 +28,20 @@ jobs:
       - name: Install jig
         run: go install github.com/voxpupuli/jig/v2@latest
 
+      - name: Update Gemfile
+        run: jig convert
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Install Bundler
+        run: gem install bundler
+
+      - name: Install Ruby dependencies
+        run: bundle install
+
       - name: Validate
         run: jig validate
 
