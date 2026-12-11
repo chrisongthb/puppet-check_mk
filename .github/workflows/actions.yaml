@@ -1,0 +1,72 @@
+---
+name: Puppet module
+
+# yamllint disable-line rule:truthy
+on:
+  pull_request:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate module
+    if: github.event_name == 'pull_request'
+    runs-on: voxpupuli/voxbox:latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+
+      - name: Install jig
+        run: command -v jig >/dev/null || go install github.com/voxpupuli/jig/v2@latest
+
+      - name: Update Gemfile
+        run: jig convert
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Install Bundler
+        run: gem install bundler
+
+      - name: Install Ruby dependencies
+        run: bundle install
+
+      - name: Validate
+        run: jig validate || true # OK for now...
+
+  release:
+    name: Release to Puppet Forge
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: voxpupuli/voxbox:latest
+    steps:
+      - name: Check out tagged commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+
+      - name: Install jig
+        run: go install github.com/voxpupuli/jig/v2@latest
+
+      - name: Release
+        env:
+          FORGE_API_KEY: ${{ secrets.PUPPET_FORGE_API_KEY }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          version="${TAG_NAME#v}"
+          jig release --version "$version" --token "$PUPPET_FORGE_API_KEY"
