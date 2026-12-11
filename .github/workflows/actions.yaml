@@ -34,8 +34,6 @@ jobs:
   release:
     name: Release to Puppet Forge
     if: startsWith(github.ref, 'refs/tags/v')
-    with:
-      allowed_owner: 'chrisongthb'
     runs-on: ubuntu-latest
     steps:
       - name: Check out tagged commit
