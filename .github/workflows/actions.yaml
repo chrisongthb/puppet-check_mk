@@ -14,6 +14,7 @@ permissions:
 jobs:
   validate:
     name: Validate module
+    runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
     container:
       image: voxpupuli/voxbox:${{ vars.VOXBOX_VERSION }}
@@ -49,6 +50,7 @@ jobs:
   release:
     name: Release to Puppet Forge
     if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
     container:
       image: voxpupuli/voxbox:${{ vars.VOXBOX_VERSION }}
     steps:
