@@ -275,7 +275,7 @@ Data type: `Stdlib::Absolutepath`
 
 Where to put the file. Defaults to `$::check_mk::client::configuration_item_path`
 
-Default value: `$::check_mk::client::configuration_item_path`
+Default value: `$check_mk::client::configuration_item_path`
 
 ##### <a name="-check_mk--client--configuration_item--mode"></a>`mode`
 
@@ -283,7 +283,7 @@ Data type: `String[1]`
 
 Which file mode to set. Defaults to `$::check_mk::client::configuration_item_default_mode`
 
-Default value: `$::check_mk::client::configuration_item_default_mode`
+Default value: `$check_mk::client::configuration_item_default_mode`
 
 ##### <a name="-check_mk--client--configuration_item--epp_path"></a>`epp_path`
 
@@ -291,7 +291,7 @@ Data type: `Optional[String[1]]`
 
 In which path to find to epp template. Defaults to `$::check_mk::client::configuration_item_default_epp_path`. The template has to be named as the namevar of the configuration_item.
 
-Default value: `$::check_mk::client::configuration_item_default_epp_path`
+Default value: `$check_mk::client::configuration_item_default_epp_path`
 
 ### <a name="check_mk--client--library_item"></a>`check_mk::client::library_item`
 
@@ -332,7 +332,7 @@ Data type: `String[1]`
 
 Which file mode to set. Defaults to `$::check_mk::client::library_item_default_mode`
 
-Default value: `$::check_mk::client::library_item_default_mode`
+Default value: `$check_mk::client::library_item_default_mode`
 
 ##### <a name="-check_mk--client--library_item--exec_interval"></a>`exec_interval`
 
@@ -340,7 +340,7 @@ Data type: `Optional[Integer[0]]`
 
 In which interval the item should be executed (cached). Defaults to `$::check_mk::client::library_item_default_exec_interval`
 
-Default value: `$::check_mk::client::library_item_default_exec_interval`
+Default value: `$check_mk::client::library_item_default_exec_interval`
 
 ##### <a name="-check_mk--client--library_item--puppet_path"></a>`puppet_path`
 
@@ -348,7 +348,7 @@ Data type: `Optional[String[1]]`
 
 Where to find the item, if $content is not given. The modules searches in "${puppet_path}/${library_path}/${namevar}",
 
-Default value: `$::check_mk::client::library_item_default_file_source_path`
+Default value: `$check_mk::client::library_item_default_file_source_path`
 
 ##### <a name="-check_mk--client--library_item--content"></a>`content`
 
