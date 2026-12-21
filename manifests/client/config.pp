@@ -13,7 +13,7 @@ class check_mk::client::config {
   assert_private()
 
   # purge not managed files
-  [ $configuration_item_path, $library_item_path ].each|String[1] $fl|{
+  [$configuration_item_path, $library_item_path].each|String[1] $fl| {
     file { $fl:
       ensure  => 'directory',
       owner   => 'root',

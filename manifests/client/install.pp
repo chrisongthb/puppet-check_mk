@@ -33,5 +33,4 @@ class check_mk::client::install {
       name   => $package_name,
     }
   }
-
 }

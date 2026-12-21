@@ -12,11 +12,9 @@ class check_mk::server (
   Optional[Array[String[1]]]                            $required_packages = undef,
   Optional[Hash[String[1], Hash[String[1], String[1]]]] $htpasswd_users    = undef,
 ) {
-
   contain check_mk::server::install
   contain check_mk::server::config
 
   Class['check_mk::server::install']
   -> Class['check_mk::server::config']
-
 }

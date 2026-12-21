@@ -11,7 +11,7 @@ class check_mk::server::install {
   assert_private()
 
   if $required_packages {
-    $required_packages.each|String[1] $pkg|{
+    $required_packages.each|String[1] $pkg| {
       package { $pkg:
         ensure => 'installed',
       }

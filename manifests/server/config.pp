@@ -12,14 +12,13 @@ class check_mk::server::config {
 
   # handle htpasswd only, if given and if there is the `omdsites` fact
   if $htpasswd_users and $::facts[omdsites] {
-
     ##################################
     # validate hash
     # fail, if a site, configured in hiera, is not present.
     $htpasswd_users.each |String $configured_sitename, Hash $attribues| {
       if $configured_sitename != '*' {
         if ! has_key($::facts[omdsites], $configured_sitename) {
-          fail("Site ${configured_sitename} is not present on node ${::fqdn}. Please reconfigure check_mk::server::htpasswd_users.")
+          fail("Site ${configured_sitename} is not present on node ${facts['networking']['fqdn']}. Please reconfigure check_mk::server::htpasswd_users.")
         }
       }
     }
