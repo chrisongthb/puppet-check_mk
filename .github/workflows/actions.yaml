@@ -22,17 +22,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Update Gemfile
-        run: jig convert
+      # - name: Update Gemfile
+      #   run: jig convert
 
       - name: Install Ruby dependencies
         run: bundle install
 
       - name: Regenerate REFERENCE.md
         run: bundle exec rake strings:generate:reference
-
-      - name: git diff
-        run: git diff
 
       - name: Validate
         run: jig validate
