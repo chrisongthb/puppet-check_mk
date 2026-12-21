@@ -5,13 +5,13 @@
 #
 # @api private
 #
-class check_mk::client::install (
-  $package_name     = $::check_mk::client::package_name,
-  $package_ensure   = $::check_mk::client::package_ensure,
-  $package_source   = $::check_mk::client::package_source,
-  $package_provider = $::check_mk::client::package_provider,
+class check_mk::client::install {
+  # pull variables
+  $package_name     = $check_mk::client::package_name
+  $package_ensure   = $check_mk::client::package_ensure
+  $package_source   = $check_mk::client::package_source
+  $package_provider = $check_mk::client::package_provider
 
-){
   assert_private()
 
   if $package_source {

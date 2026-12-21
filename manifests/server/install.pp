@@ -4,9 +4,10 @@
 #
 # @api private
 #
-class check_mk::server::install(
-  $required_packages = $::check_mk::server::required_packages,
-){
+class check_mk::server::install {
+  # pull variables
+  $required_packages = $check_mk::server::required_packages
+
   assert_private()
 
   if $required_packages {

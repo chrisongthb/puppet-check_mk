@@ -4,9 +4,10 @@
 #
 # @api private
 #
-class check_mk::server::config (
-  $htpasswd_users = $::check_mk::server::htpasswd_users,
-){
+class check_mk::server::config {
+  # pull variables
+  $htpasswd_users = $check_mk::server::htpasswd_users
+
   assert_private()
 
   # handle htpasswd only, if given and if there is the `omdsites` fact
