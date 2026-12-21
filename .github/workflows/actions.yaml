@@ -28,6 +28,9 @@ jobs:
       - name: Install Ruby dependencies
         run: bundle install
 
+      - name: Regenerate REFERENCE.md
+        run: bundle exec rake strings:generate:reference
+
       - name: Validate
         run: jig validate
 
