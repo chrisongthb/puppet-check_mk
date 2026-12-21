@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 begin
   require 'voxpupuli/test/rake'
 rescue LoadError
@@ -16,13 +18,13 @@ rescue LoadError
   # only available if gem group releases is installed
 else
   # Github Changelog Generator configuration
-  GCGConfig.user = '<no value>'                     # your GitHub namespace
-  GCGConfig.project = '<no value>-<no value>'  # the module repository name
+  GCGConfig.user = '<no value>' # your GitHub namespace
+  GCGConfig.project = '<no value>-<no value>' # the module repository name
 end
 
 desc "Run main 'test' task and report merged results to coveralls"
 task test_with_coveralls: [:test] do
-  if Dir.exist?(File.expand_path('../lib', __FILE__))
+  if Dir.exist?(File.expand_path('lib', __dir__))
     require 'coveralls/rake/task'
     Coveralls::RakeTask.new
     Rake::Task['coveralls:push'].invoke
