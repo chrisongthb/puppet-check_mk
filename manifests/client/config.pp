@@ -5,14 +5,15 @@
 #
 # @api private
 #
-class check_mk::client::config (
-  $configuration_item_path = $::check_mk::client::configuration_item_path,
-  $library_item_path       = $::check_mk::client::library_item_path,
-){
+class check_mk::client::config {
+  # pull variables
+  $configuration_item_path = $check_mk::client::configuration_item_path
+  $library_item_path       = $check_mk::client::library_item_path
+
   assert_private()
 
   # purge not managed files
-  [ $configuration_item_path, $library_item_path ].each|String[1] $fl|{
+  [$configuration_item_path, $library_item_path].each|String[1] $fl| {
     file { $fl:
       ensure  => 'directory',
       owner   => 'root',

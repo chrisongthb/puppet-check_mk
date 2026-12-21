@@ -15,11 +15,10 @@
 #
 define check_mk::client::configuration_item (
   Variant[Hash, Sensitive[String[1]], String[1]] $config,
-  Stdlib::Absolutepath                           $item_path = $::check_mk::client::configuration_item_path,
-  String[1]                                      $mode      = $::check_mk::client::configuration_item_default_mode,
-  Optional[String[1]]                            $epp_path  = $::check_mk::client::configuration_item_default_epp_path,
-){
-
+  Stdlib::Absolutepath                           $item_path = $check_mk::client::configuration_item_path,
+  String[1]                                      $mode      = $check_mk::client::configuration_item_default_mode,
+  Optional[String[1]]                            $epp_path  = $check_mk::client::configuration_item_default_epp_path,
+) {
   if $config =~ Hash {
     if ! $epp_path {
       fail('Expected param $epp_path, if $config is a Hash. Please specify where to find EPP templates.')

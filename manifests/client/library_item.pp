@@ -17,22 +17,21 @@
 #
 define check_mk::client::library_item (
   String[1]                  $library_path,
-  String[1]                  $mode                = $::check_mk::client::library_item_default_mode,
-  Optional[Integer[0]]       $exec_interval       = $::check_mk::client::library_item_default_exec_interval,
-  Optional[String[1]]        $puppet_path         = $::check_mk::client::library_item_default_file_source_path,
+  String[1]                  $mode                = $check_mk::client::library_item_default_mode,
+  Optional[Integer[0]]       $exec_interval       = $check_mk::client::library_item_default_exec_interval,
+  Optional[String[1]]        $puppet_path         = $check_mk::client::library_item_default_file_source_path,
   Optional[String[1]]        $content             = undef,
   Optional[Array[String[1]]] $required_packages   = undef,
-){
-
+) {
   # install required packages, if given
   if $required_packages {
-    ensure_packages($required_packages, {'ensure' => 'installed'})
+    ensure_packages($required_packages, { 'ensure' => 'installed' })
   }
 
   # create library path directory, e.g. plugins or local
   ensure_resource(
     'file',
-    "${::check_mk::client::library_item_path}/${library_path}",
+    "${check_mk::client::library_item_path}/${library_path}",
     {
       ensure  => directory,
       owner   => 'root',
@@ -48,7 +47,7 @@ define check_mk::client::library_item (
   unless $exec_interval == undef {
     ensure_resource(
       'file',
-      "${::check_mk::client::library_item_path}/${library_path}/${exec_interval}",
+      "${check_mk::client::library_item_path}/${library_path}/${exec_interval}",
       {
         ensure  => directory,
         owner   => 'root',
@@ -63,7 +62,7 @@ define check_mk::client::library_item (
 
   # rollout library_item
   if $content != undef {
-    file { "${::check_mk::client::library_item_path}/${library_path}/${exec_interval}/${name}":
+    file { "${check_mk::client::library_item_path}/${library_path}/${exec_interval}/${name}":
       ensure  => 'file',
       owner   => 'root',
       group   => 'root',
@@ -76,7 +75,7 @@ define check_mk::client::library_item (
       fail("Expected param \$puppet_path, if \$content is not given. Please specify where to find file source for library item '${name}'.")
     }
     else {
-      file { "${::check_mk::client::library_item_path}/${library_path}/${exec_interval}/${name}":
+      file { "${check_mk::client::library_item_path}/${library_path}/${exec_interval}/${name}":
         ensure => 'file',
         owner  => 'root',
         group  => 'root',
@@ -85,5 +84,4 @@ define check_mk::client::library_item (
       }
     }
   }
-
 }

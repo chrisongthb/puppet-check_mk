@@ -46,13 +46,12 @@ class check_mk::client (
   Optional[Hash]                                               $library_items                         = undef,
   Optional[Stdlib::Absolutepath]                               $package_source                        = undef,
   Optional[String[1]]                                          $package_provider                      = undef,
-){
-
+) {
   contain check_mk::client::install
   contain check_mk::client::config
 
-  Class['::check_mk::client::install']
-  -> Class['::check_mk::client::config']
+  Class['check_mk::client::install']
+  -> Class['check_mk::client::config']
 
   # ##############################
   # manage configuration_items

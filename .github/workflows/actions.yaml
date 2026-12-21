@@ -1,0 +1,55 @@
+---
+name: Puppet module
+
+# yamllint disable-line rule:truthy
+on:
+  pull_request:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate module
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    container:
+      image: voxpupuli/voxbox:${{ vars.VOXBOX_VERSION }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # - name: Update Gemfile
+      #   run: jig convert
+
+      - name: Install Ruby dependencies
+        run: bundle install
+
+      - name: Regenerate REFERENCE.md
+        run: bundle exec rake strings:generate:reference
+
+      - name: Validate
+        run: jig validate
+
+  release:
+    name: Release to Puppet Forge
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    container:
+      image: voxpupuli/voxbox:${{ vars.VOXBOX_VERSION }}
+    steps:
+      - name: Check out tagged commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Release
+        env:
+          FORGE_API_KEY: ${{ secrets.PUPPET_FORGE_API_KEY }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          version="${TAG_NAME#v}"
+          jig release --version "$version" --token "$PUPPET_FORGE_API_KEY"

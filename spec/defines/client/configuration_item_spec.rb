@@ -11,7 +11,7 @@ describe 'check_mk::client::configuration_item' do
     {
       config: 'configcontent',
       item_path: '/etc/check_mk',
-      mode: '0400',
+      mode: '0400'
     }
   end
 
@@ -22,11 +22,11 @@ describe 'check_mk::client::configuration_item' do
       it { is_expected.to compile.with_all_deps }
       it {
         is_expected.to contain_file('/etc/check_mk/myconfig.cfg').with(
-          'ensure'  => 'file',
-          'owner'   => 'root',
-          'group'   => 'root',
-          'mode'    => '0400',
-          'content' => 'configcontent',
+          'ensure' => 'file',
+          'owner' => 'root',
+          'group' => 'root',
+          'mode' => '0400',
+          'content' => 'configcontent'
         )
       }
     end
