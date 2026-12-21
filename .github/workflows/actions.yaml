@@ -22,24 +22,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.25.x"
-
-      - name: Install jig
-        run: command -v jig >/dev/null || go install github.com/voxpupuli/jig/v2@latest
-
       - name: Update Gemfile
         run: jig convert
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-
-      - name: Install Bundler
-        run: gem install bundler
 
       - name: Install Ruby dependencies
         run: bundle install
@@ -58,14 +42,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
-
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.25.x"
-
-      - name: Install jig
-        run: command -v jig >/dev/null || go install github.com/voxpupuli/jig/v2@latest
 
       - name: Release
         env:
