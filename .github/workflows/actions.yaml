@@ -31,6 +31,9 @@ jobs:
       - name: Regenerate REFERENCE.md
         run: bundle exec rake strings:generate:reference
 
+      - name: git diff
+        run: git diff
+
       - name: Validate
         run: jig validate
 
